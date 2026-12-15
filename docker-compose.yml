@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    image: iot-sensor-platform:latest
+    ports:
+      - "8000:8000"
+    environment:
+      # absolute path inside the container, backed by the ./data volume
+      DATABASE_URL: sqlite:////data/iot.db
+      IOT_CHUNK_SIZE: "10000"
+      IOT_ZSCORE_THRESHOLD: "3.0"
+      IOT_IQR_MULTIPLIER: "1.5"
+      IOT_SPIKE_STD_THRESHOLD: "4.0"
+      IOT_INTERPOLATION_LIMIT: "3"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
