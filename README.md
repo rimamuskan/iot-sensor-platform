@@ -1,5 +1,7 @@
 # IoT Sensor Data Quality & Anomaly Platform
 
+[![CI](https://github.com/rimamuskan/iot-sensor-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/rimamuskan/iot-sensor-platform/actions/workflows/ci.yml)
+
 Factories and farms produce messy tilde-delimited sensor logs. This service
 ingests them, validates every row, cleans and imputes what it can, keeps the
 raw, clean and rejected data, detects anomalies per device, and reports on data
@@ -293,6 +295,9 @@ the driver to `requirements.txt`.
 ```bash
 pytest            # 35 tests, ~1s
 ```
+
+GitHub Actions runs the same suite on Python 3.11 and 3.12 for every push
+to `main` and every pull request (`.github/workflows/ci.yml`).
 
 The suite runs against a throwaway SQLite file (`tests/conftest.py` redirects
 `DATABASE_URL` before the app is imported) and covers: valid upload, wrong
