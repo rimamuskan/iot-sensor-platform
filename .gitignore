@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Runtime data
+*.db
+*.db-wal
+*.db-shm
+data/sample_sensor_data.txt
+data/broken_header.txt
+
+# Local config
+.env
